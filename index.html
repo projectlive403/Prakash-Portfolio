@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakash Ambros | Portfolio</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Prakash Ambros - M.Sc. Computer Science graduate, Web Developer, and IoT enthusiast. View my projects, skills, and experience.">
+    <meta name="keywords" content="Prakash Ambros, Web Developer, IoT, Computer Science, Portfolio">
+    <meta name="author" content="Prakash Ambros">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Prakash Ambros | Portfolio">
+    <meta property="og:description" content="M.Sc. Computer Science graduate specializing in Web Development and IoT solutions.">
+    <meta property="og:type" content="website">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    
+    <style>
+        /* ===== CSS Variables - Light & Dark Themes ===== */
+        :root {
+            /* Dark Theme (Default) */
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #111;
+            --bg-card: #111;
+            --bg-input: #1a1a1a;
+            --bg-hover: #1a1a1a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #999;
+            --text-muted: #666;
+            --text-dark: #e0e0e0;
+            --accent: #a78bfa;
+            --accent-dark: #7c3aed;
+            --accent-light: #2d1b69;
+            --accent-hover: #b8a6ff;
+            --success: #86efac;
+            --success-dark: #166534;
+            --border-color: #1e1e1e;
+            --border-light: #2a2a2a;
+            --shadow: 0 0 0 7px #1a1530;
+            --shadow-hover: 0 4px 20px rgba(167, 139, 250, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius: 12px;
+            --radius-full: 50%;
+            --font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* ===== Light Theme - Improved Contrast ===== */
+        [data-theme="light"] {
+            --bg-primary: #f0f2f5;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-input: #e8eaed;
+            --bg-hover: #e8eaed;
+            --text-primary: #1a1a2e;
+            --text-secondary: #444444;
+            --text-muted: #666666;
+            --text-dark: #1a1a2e;
+            --accent: #7c3aed;
+            --accent-dark: #6d28d9;
+            --accent-light: #ede9fe;
+            --accent-hover: #6d28d9;
+            --success: #16a34a;
+            --success-dark: #15803d;
+            --border-color: #d1d5db;
+            --border-light: #c4c8cd;
+            --shadow: 0 0 0 7px #e5e7eb;
+            --shadow-hover: 0 4px 20px rgba(124, 58, 237, 0.15);
+        }
+
+        /* ===== Reset & Base ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-dark);
+        }
+
+        /* ===== Utilities ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 22px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 40px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(17, 17, 17, 0.95);
+            transition: var(--transition);
+        }
+
+        [data-theme="light"] nav {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+            font-weight: 500;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* ===== Theme Toggle Button ===== */
+        .theme-toggle {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 30px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle .toggle-icon {
+            font-size: 18px;
+        }
+
+        .theme-toggle .toggle-text {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px 60px;
+            border-bottom: 1px solid var(--border-color);
+            min-height: 80vh;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .hero-text {
+            max-width: 800px;
+        }
+
+        .hero-greeting {
+            font-size: 18px;
+            color: var(--accent);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            animation: fadeInUp 0.6s ease;
+            font-weight: 600;
+        }
+
+        .hero-name {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.1;
+            margin-bottom: 8px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero-name .highlight {
+            color: var(--accent);
+        }
+
+        .hero-title {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 18px;
+            animation: fadeInUp 1s ease;
+            font-weight: 600;
+        }
+
+        .hero-title .typed-text {
+            border-right: 2px solid var(--accent);
+            padding-right: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        .hero-bio {
+            font-size: 16px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            max-width: 600px;
+            margin: 0 auto 28px;
+            animation: fadeInUp 1.2s ease;
+            font-weight: 400;
+        }
+
+        .hero-contact {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .hero-contact a,
+        .hero-contact span {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .hero-contact a:hover {
+            color: var(--accent);
+        }
+
+        .contact-icon {
+            font-size: 18px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        /* ===== Social Links as Text ===== */
+        .social-text-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .social-text-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 6px 14px;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+        }
+
+        .social-text-links a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== Sections ===== */
+        section {
+            padding: 60px 40px;
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        /* ===== Skills ===== */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: var(--accent-light);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 13px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: var(--transition);
+            cursor: default;
+            font-weight: 500;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 10px rgba(124, 58, 237, 0.2);
+        }
+
+        .soft-tag {
+            background: #0f1a0f;
+            border: 1px solid var(--success-dark);
+            color: var(--success);
+            font-size: 13px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            transition: var(--transition);
+            cursor: default;
+            font-weight: 500;
+        }
+
+        [data-theme="light"] .soft-tag {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #16a34a;
+        }
+
+        .soft-tag:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== Education ===== */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 24px;
+            border-left: 3px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .edu-card:hover {
+            transform: translateX(4px);
+            border-color: var(--accent);
+        }
+
+        .edu-degree {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .edu-school {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .edu-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .edu-year {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .edu-gpa {
+            font-size: 12px;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 3px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* ===== Projects ===== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .project-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .project-date {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .project-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            margin-bottom: 14px;
+            font-weight: 400;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tech-tag {
+            font-size: 11px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            color: var(--text-secondary);
+            padding: 3px 10px;
+            border-radius: 10px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .tech-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ===== Internship ===== */
+        .internship-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 24px;
+            border-left: 3px solid var(--success);
+            transition: var(--transition);
+        }
+
+        .internship-card:hover {
+            transform: translateX(4px);
+            border-color: var(--success);
+        }
+
+        .int-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .int-company {
+            font-size: 13px;
+            color: var(--success);
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .int-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+
+        .int-list {
+            padding-left: 18px;
+        }
+
+        .int-list li {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.85;
+            font-weight: 400;
+        }
+
+        /* ===== Achievements ===== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .ach-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            padding: 24px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .ach-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .ach-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .ach-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-weight: 500;
+        }
+
+        /* ===== Workshops ===== */
+        .workshops-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .workshop-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 16px 20px;
+            transition: var(--transition);
+        }
+
+        .workshop-item:hover {
+            border-color: var(--accent);
+        }
+
+        .workshop-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            background: var(--accent);
+            margin-top: 5px;
+            flex-shrink: 0;
+        }
+
+        .workshop-item span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-weight: 400;
+        }
+
+        /* ===== Languages with Percentage Meters ===== */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .lang-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .lang-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lang-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .lang-percentage {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .lang-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .lang-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .lang-bar-fill.english {
+            width: 85%;
+        }
+
+        .lang-bar-fill.tamil {
+            width: 100%;
+        }
+
+        .lang-emoji {
+            font-size: 18px;
+            margin-right: 6px;
+        }
+
+        /* ===== Contact Section - 2x2 Grid ===== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .contact-info-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-info-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .contact-info-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .contact-info-text strong {
+            color: var(--text-primary);
+            display: block;
+            font-size: 13px;
+            margin-bottom: 2px;
+            font-weight: 700;
+        }
+
+        .contact-info-text a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .contact-info-text a:hover {
+            color: var(--accent);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            padding: 32px 40px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 1024px) {
+            .hero {
+                padding: 60px 30px 40px;
+            }
+            section {
+                padding: 40px 30px;
+            }
+            .hero-name {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Navigation */
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                padding: 20px 0;
+                gap: 12px;
+                align-items: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                padding: 15px 20px;
+            }
+
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            /* Hero */
+            .hero {
+                padding: 40px 20px 30px;
+                min-height: auto;
+            }
+
+            .hero-name {
+                font-size: 32px;
+            }
+
+            .hero-title {
+                font-size: 16px;
+            }
+
+            .hero-bio {
+                font-size: 14px;
+                padding: 0 10px;
+            }
+
+            .hero-contact {
+                gap: 12px;
+            }
+
+            .hero-contact a,
+            .hero-contact span {
+                font-size: 13px;
+            }
+
+            /* Social Text Links */
+            .social-text-links {
+                gap: 12px;
+            }
+
+            .social-text-links a {
+                font-size: 12px;
+                padding: 4px 12px;
+            }
+
+            /* Grids */
+            .edu-grid,
+            .project-grid,
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Language Grid */
+            .lang-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            /* Contact */
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Sections */
+            section {
+                padding: 30px 20px;
+            }
+
+            .section-title {
+                font-size: 10px;
+            }
+
+            /* Cards */
+            .card,
+            .edu-card,
+            .project-card,
+            .internship-card,
+            .ach-card {
+                padding: 18px;
+            }
+
+            /* Contact items */
+            .contact-info-item {
+                padding: 16px 18px;
+            }
+
+            /* Theme Toggle */
+            .theme-toggle .toggle-text {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-name {
+                font-size: 26px;
+            }
+
+            .hero {
+                padding: 30px 16px 20px;
+            }
+
+            section {
+                padding: 24px 16px;
+            }
+
+            nav {
+                padding: 12px 16px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+
+            .hero-greeting {
+                font-size: 14px;
+            }
+
+            .contact-info-item {
+                padding: 14px 16px;
+            }
+
+            .contact-info-icon {
+                font-size: 22px;
+            }
+
+            .contact-info-text {
+                font-size: 13px;
+            }
+
+            .hero-contact {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .social-text-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .lang-name {
+                font-size: 14px;
+            }
+        }
+
+        /* ===== Print Styles ===== */
+        @media print {
+            nav {
+                position: static;
+            }
+            .btn,
+            .nav-toggle,
+            .theme-toggle {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                color: #000;
+            }
+            .card,
+            .edu-card,
+            .project-card,
+            .internship-card,
+            .ach-card,
+            .contact-info-item {
+                background: #f5f5f5;
+                border-color: #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navigation ===== -->
+    <nav role="navigation" aria-label="Main navigation">
+        <div class="nav-left">
+            <a href="#" class="nav-logo">PRAKASH AMBROS</a>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                ☰
+            </button>
+        </div>
+        <div class="nav-links" role="menubar">
+            <a href="#about" role="menuitem">About</a>
+            <a href="#skills" role="menuitem">Skills</a>
+            <a href="#education" role="menuitem">Education</a>
+            <a href="#projects" role="menuitem">Projects</a>
+            <a href="#experience" role="menuitem">Experience</a>
+            <a href="#achievements" role="menuitem">Achievements</a>
+            <a href="#contact" role="menuitem">Contact</a>
+        </div>
+        <!-- ===== Theme Toggle Button ===== -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="toggle-icon">🌙</span>
+            <span class="toggle-text">Dark</span>
+        </button>
+    </nav>
+
+    <!-- ===== Hero Section ===== -->
+    <header class="hero" id="about">
+        <div class="hero-text">
+            <div class="hero-greeting">Hello, I'm</div>
+            <h1 class="hero-name">Prakash <span class="highlight">Ambros</span></h1>
+            <div class="hero-title">
+                <span class="typed-text">Web Developer &amp; IoT Enthusiast</span>
+            </div>
+            <p class="hero-bio">
+                M.Sc. Computer Science graduate with expertise in web development technologies including HTML, CSS, JavaScript, and MongoDB. Passionate about building responsive web applications and innovative software solutions.
+            </p>
+            <div class="hero-contact">
+                <a href="tel:8248594065" aria-label="Call Prakash">
+                    <span class="contact-icon">📞</span> 8248594065
+                </a>
+                <a href="mailto:prakashambros49@gmail.com" aria-label="Email Prakash">
+                    <span class="contact-icon">✉️</span> prakashambros49@gmail.com
+                </a>
+                <span>
+                    <span class="contact-icon">📍</span> Dindigul, Tamil Nadu
+                </span>
+            </div>
+            <div class="hero-actions">
+                <a href="#contact" class="btn btn-primary">📩 Contact Me</a>
+                <a href="#projects" class="btn btn-secondary">View Projects</a>
+            </div>
+            
+            <!-- ===== Social Links as Text ===== -->
+            <div class="social-text-links">
+                <a href="https://www.linkedin.com/in/prakash-ambros-b-9177aa395" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Skills Section ===== -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">Technical Skills</div>
+            <div class="skills-grid">
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Git &amp; GitHub</span>
+                <span class="skill-tag">C Language</span>
+                <span class="skill-tag">Canvas</span>
+                <span class="skill-tag">MongoDB</span>
+            </div>
+
+            <div class="section-title" style="margin-top: 32px;">Soft Skills</div>
+            <div class="skills-grid">
+                <span class="soft-tag">Time Management</span>
+                <span class="soft-tag">Teamwork</span>
+                <span class="soft-tag">Effective Communication</span>
+                <span class="soft-tag">Critical Thinking</span>
+                <span class="soft-tag">Adaptability</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Education Section ===== -->
+    <section id="education">
+        <div class="container">
+            <div class="section-title">Education</div>
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="edu-degree">Bachelor of Computer Science</div>
+                    <div class="edu-school">The Gandhigram Rural Institute</div>
+                    <div class="edu-meta">
+                        <span class="edu-year">2021 – 2024</span>
+                        <span class="edu-gpa">GPA 6.0</span>
+                    </div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-degree">Master of Computer Science</div>
+                    <div class="edu-school">Madurai Kamaraj University</div>
+                    <div class="edu-meta">
+                        <span class="edu-year">2024 – 2026</span>
+                        <span class="edu-gpa">GPA 8.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Projects Section ===== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title">Projects</div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-name">Smart Irrigation System (IoT)</div>
+                    <div class="project-date">Jan 2023 – Apr 2024</div>
+                    <div class="project-desc">Designed an IoT-based smart irrigation system to automate water supply based on soil moisture levels. Implemented using C programming to process sensor data and control irrigation, improving water efficiency.</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">IoT</span>
+                        <span class="tech-tag">C Programming</span>
+                        <span class="tech-tag">Microcontroller</span>
+                        <span class="tech-tag">Embedded Systems</span>
+                        <span class="tech-tag">Automation</span>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-name">Brain Stroke Prediction</div>
+                    <div class="project-date">Feb 2026 – Apr 2026</div>
+                    <div class="project-desc">Developed a Brain Stroke Prediction system to analyze patient health parameters and assess the risk of stroke. Focused on early identification of risk factors to support timely medical attention.</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag">HTML/CSS/JS</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Random Forest</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Experience Section ===== -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-title">Internship Experience</div>
+            <div class="internship-card">
+                <div class="int-title">IoT Intern</div>
+                <div class="int-company">Learn Techzo &nbsp;·&nbsp; Certificate ID: LT2025INT070</div>
+                <div class="int-date">March 2025 – May 2025</div>
+                <ul class="int-list">
+                    <li>Gained practical exposure to IoT concepts, sensors, microcontrollers, and embedded systems.</li>
+                    <li>Worked on IoT-based projects involving data collection, device connectivity, and monitoring systems.</li>
+                    <li>Developed knowledge of hardware-software integration and real-time data communication.</li>
+                    <li>Participated in testing, troubleshooting, and implementation of IoT solutions.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Achievements Section ===== -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-title">Achievements &amp; Hackathons</div>
+            <div class="achievements-grid">
+                <div class="ach-card">
+                    <span class="ach-icon">🏆</span>
+                    <div class="ach-text">First Prize — Technical Quiz Competition (Bon Secours College)</div>
+                </div>
+                <div class="ach-card">
+                    <span class="ach-icon">🥇</span>
+                    <div class="ach-text">First Prize — IoT Hackathon (The Gandhigram Rural Institute on Science Day)</div>
+                </div>
+                <div class="ach-card">
+                    <span class="ach-icon">🥉</span>
+                    <div class="ach-text">Third Prize — IoT Hackathon (The Gandhigram Rural Institute)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Workshops Section ===== -->
+    <section id="workshops">
+        <div class="container">
+            <div class="section-title">Workshops &amp; Skill Development</div>
+            <div class="workshops-list">
+                <div class="workshop-item">
+                    <div class="workshop-dot"></div>
+                    <span>Conducted technical workshops on IoT and C programming.</span>
+                </div>
+                <div class="workshop-item">
+                    <div class="workshop-dot"></div>
+                    <span>Conducted a Technical Workshop on Computer Hardware and Maintenance.</span>
+                </div>
+                <div class="workshop-item">
+                    <div class="workshop-dot"></div>
+                    <span>Completed a 5-day Cybersecurity Skill Development Program focused on cybersecurity fundamentals and AI-powered threat detection at Madurai Kamaraj University.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Languages Section with Percentage Meters ===== -->
+    <section>
+        <div class="container">
+            <div class="section-title">Languages</div>
+            <div class="lang-grid">
+                <!-- English -->
+                <div class="lang-item">
+                    <div class="lang-header">
+                        <span class="lang-name"><span class="lang-emoji"></span> English</span>
+                        <span class="lang-percentage">85%</span>
+                    </div>
+                    <div class="lang-bar">
+                        <div class="lang-bar-fill english"></div>
+                    </div>
+                </div>
+                
+                <!-- Tamil -->
+                <div class="lang-item">
+                    <div class="lang-header">
+                        <span class="lang-name"><span class="lang-emoji"></span> Tamil</span>
+                        <span class="lang-percentage">100%</span>
+                    </div>
+                    <div class="lang-bar">
+                        <div class="lang-bar-fill tamil"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contact Section - 2x2 Grid ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">Contact Information</div>
+            <div class="contact-grid">
+                <!-- Row 1, Col 1 -->
+                <div class="contact-info-item">
+                    <span class="contact-info-icon">📞</span>
+                    <div class="contact-info-text">
+                        <strong>Phone</strong>
+                        <a href="tel:8248594065">8248594065</a>
+                    </div>
+                </div>
+                
+                <!-- Row 1, Col 2 -->
+                <div class="contact-info-item">
+                    <span class="contact-info-icon">✉️</span>
+                    <div class="contact-info-text">
+                        <strong>Email</strong>
+                        <a href="mailto:prakashambros49@gmail.com">prakashambros49@gmail.com</a>
+                    </div>
+                </div>
+                
+                <!-- Row 2, Col 1 -->
+                <div class="contact-info-item">
+                    <span class="contact-info-icon">📍</span>
+                    <div class="contact-info-text">
+                        <strong>Location</strong>
+                        Dindigul, Tamil Nadu
+                    </div>
+                </div>
+                
+                <!-- Row 2, Col 2 -->
+                <div class="contact-info-item">
+                    <span class="contact-info-icon">💼</span>
+                    <div class="contact-info-text">
+                        <strong>Open to</strong>
+                        Full-time 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        <p>© 2026 <a href="#">Prakash Ambros</a> &nbsp;·&nbsp; Built with ❤️</p>
+        <p style="margin-top: 6px; font-size: 11px;">
+            <a href="mailto:prakashambros49@gmail.com">prakashambros49@gmail.com</a>
+        </p>
+    </footer>
+
+    <!-- ===== JavaScript ===== -->
+    <script>
+        // ===== Theme Toggle =====
+        const themeToggle = document.getElementById('themeToggle');
+        const toggleIcon = themeToggle.querySelector('.toggle-icon');
+        const toggleText = themeToggle.querySelector('.toggle-text');
+        
+        // Check for saved theme preference
+        let currentTheme = localStorage.getItem('theme') || 'dark';
+        
+        // Apply theme on load
+        if (currentTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            toggleIcon.textContent = '☀️';
+            toggleText.textContent = 'Light';
+        } else {
+            toggleIcon.textContent = '🌙';
+            toggleText.textContent = 'Dark';
+        }
+        
+        // Toggle theme on click
+        themeToggle.addEventListener('click', function() {
+            if (document.documentElement.getAttribute('data-theme') === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+                toggleIcon.textContent = '🌙';
+                toggleText.textContent = 'Dark';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                toggleIcon.textContent = '☀️';
+                toggleText.textContent = 'Light';
+            }
+        });
+
+        // ===== Mobile Navigation Toggle =====
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        navToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            this.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+        });
+
+        // Close menu when a link is clicked (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ===== Typing Effect =====
+        const roles = [
+            'Web Developer & IoT Enthusiast',
+            'M.Sc. Computer Science Graduate',
+            'Full-Stack Developer',
+            'Problem Solver'
+        ];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedElement = document.querySelector('.typed-text');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typedElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 500;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+
+        // Start typing effect after page loads
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // ===== Smooth Scroll for Navigation Links =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                e.preventDefault();
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = targetElement.offsetTop - navHeight - 20;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== Scroll Animation for Cards =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.edu-card, .project-card, .ach-card, .internship-card, .workshop-item, .contact-info-item, .lang-item')
+            .forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+        // ===== Trigger Language Bar Animation on Scroll =====
+        const langObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target.querySelector('.lang-bar-fill');
+                    if (fill) {
+                        fill.style.transition = 'width 1.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.lang-item').forEach(item => {
+            langObserver.observe(item);
+        });
+
+        // ===== Add Year to Footer =====
+        document.querySelector('footer p:first-child').innerHTML = 
+            `© ${new Date().getFullYear()} <a href="#">Prakash Ambros</a> &nbsp;·&nbsp; Built with ❤️`;
+    </script>
+
+</body>
+</html>
